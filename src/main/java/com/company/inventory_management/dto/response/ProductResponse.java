@@ -5,7 +5,7 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Date;
+import java.util.List;
 
 @Getter
 @Setter
@@ -22,9 +22,8 @@ public class ProductResponse {
     private String description;
     private BigDecimal purchasePrice;
     private BigDecimal sellingPrice;
-    private Integer availableQuantity;
-    private String warehouseLocation;
+    private List<InventoryResponse> inventories;
     private ProductStatus status;
-    private LocalDateTime createDate;
+    private LocalDateTime createdDate;
     private LocalDateTime lastModifiedDate;
 }

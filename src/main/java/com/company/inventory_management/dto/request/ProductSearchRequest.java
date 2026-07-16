@@ -1,6 +1,7 @@
 package com.company.inventory_management.dto.request;
 
 import com.company.inventory_management.enums.ProductStatus;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.*;
@@ -24,12 +25,16 @@ public class ProductSearchRequest {
 
     private String warehouseLocation;
 
+    @PositiveOrZero
     private BigDecimal minPrice;
 
+    @PositiveOrZero
     private BigDecimal maxPrice;
 
+    @PositiveOrZero
     private Integer minQuantity;
 
+    @PositiveOrZero
     private Integer maxQuantity;
 
     @Builder.Default
@@ -38,10 +43,12 @@ public class ProductSearchRequest {
 
     @Builder.Default
     @Positive
+    @Max(100)
     private Integer size = 10;
 
     @Builder.Default
     private String sortBy = "productName";
 
-    private String direction;
+    @Builder.Default
+    private String direction = "ASC";
 }

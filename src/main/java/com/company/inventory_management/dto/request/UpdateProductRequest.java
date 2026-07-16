@@ -13,10 +13,15 @@ import java.math.BigDecimal;
 public class UpdateProductRequest {
 
     @NotBlank(message = "Product name is required")
+    @Size(max = 255)
     private String productName;
 
+    @NotBlank
+    @Size(max = 100)
     private String category;
 
+    @NotBlank
+    @Size(max = 100)
     private String brand;
 
     @Size(max = 1000)
@@ -30,10 +35,4 @@ public class UpdateProductRequest {
     @Positive(message = "Selling price must be greater than zero")
     private BigDecimal sellingPrice;
 
-    @NotNull(message = "Available quantity is required")
-    @PositiveOrZero
-    private Integer availableQuantity;
-
-    @NotBlank(message = "Warehouse location is required")
-    private String warehouseLocation;
 }
